@@ -1,9 +1,7 @@
 # ============================================
 # SEP STUDIO - Render Blueprint Configuration
 # ============================================
-# ⚠️ PASSWORDS/KEYS ARE SET IN RENDER DASHBOARD
-#    NOT IN THIS FILE!
-# ===========================================
+
 
 services:
   - type: web
