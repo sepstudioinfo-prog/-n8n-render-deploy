@@ -2,7 +2,6 @@
 # SEP STUDIO - Render Blueprint Configuration
 # ============================================
 
-
 services:
   - type: web
     name: sep-studio-n8n
@@ -17,20 +16,20 @@ services:
       - key: N8N_DATABASE_TYPE
         value: postgresdb
       - key: N8N_DATABASE_POSTGRESDB_HOST
-        value: YOUR_SUPABASE_HOST
+        value: db.sxxgjcopmqsnqydqrdyy.supabase.co
       - key: N8N_DATABASE_POSTGRESDB_PORT
         value: "5432"
       - key: N8N_DATABASE_POSTGRESDB_DATABASE
         value: postgres
       - key: N8N_DATABASE_POSTGRESDB_USER
-        value: YOUR_SUPABASE_USER
+        value: postgres
       - key: N8N_DATABASE_POSTGRESDB_PASSWORD
-        sync: false  # Set this in Render dashboard
+        sync: false  # Set in Render dashboard
       - key: N8N_DATABASE_POSTGRESDB_SSL_ENABLED
         value: "true"
       - key: N8N_DATABASE_POSTGRESDB_SSL_REJECT_UNAUTHORIZED
         value: "false"
-      
+
       # ============================================
       # n8n CORE CONFIGURATION
       # ============================================
@@ -44,13 +43,35 @@ services:
         sync: false
       - key: N8N_PORT
         value: "5678"
+      - key: N8N_HOST
+        value: 0.0.0.0
+      - key: N8N_PROTOCOL
+        value: https
       - key: N8N_EXTERNAL_URL
         value: https://sep-studio-n8n.onrender.com
       - key: WEBHOOK_URL
         value: https://sep-studio-n8n.onrender.com
       - key: N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS
         value: "false"
+      - key: N8N_RUNNER_PYTHON_ENABLED
+        value: "false"
+      - key: N8N_LOG_LEVEL
+        value: warning
+      - key: N8N_METRICS
+        value: "false"
+      - key: N8N_SKIP_MIGRATIONS
+        value: "true"
+
+      # ============================================
+      # EXECUTION PRUNING
+      # ============================================
       - key: EXECUTIONS_DATA_PRUNE
         value: "true"
       - key: EXECUTIONS_DATA_MAX_AGE
-        value: "336"
+        value: "168"
+
+      # ============================================
+      # MEMORY MANAGEMENT
+      # ============================================
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
